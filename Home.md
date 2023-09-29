@@ -1,6 +1,6 @@
 # Protocol between GbbVictronWeb and GbbConnect
 
-###  Mqtt
+##  Mqtt
 
 GbbVictronWeb uses Mqtt protocol to send orders to GbbConnect.
 
@@ -8,7 +8,7 @@ Order are send on <PlantId>/datarequest. In Payload there is Json with data.
 
 Response is return on <PlantId>/dataresponse. In Payload there is Json with data.
 
-### GbbConnect
+## GbbConnect
 
 GbbConnect should:
 * Connect to Mqtt with 
@@ -22,7 +22,7 @@ GbbConnect should:
 * Send responses to <PlantId>/dataresponse
 Send empty payload to <PlantId>/keepalive every 1 minute
 
-### Response with error
+## Response with error
 
 For every request there can be response with error:
 
@@ -34,9 +34,9 @@ For every request there can be response with error:
 |Status | String | “ERROR”|
 |ErrDesc | String | Any description of error for user.|
 
-### Operation GetSOC
+## Operation GetSOC
 
-Request from GbbVictronWeb:
+### Request from GbbVictronWeb:
 
 { Operation: “GetSOC”}
 
@@ -44,7 +44,7 @@ Request from GbbVictronWeb:
 |---|---|---|
 |Operation | String | “GetSOC”|
 
-Response from GbbConect
+### Response from GbbConect
 
 { Operation: “GetSOC”, Status: “OK”, SOC: 33.34}
 
@@ -54,9 +54,9 @@ Response from GbbConect
 |Status | String | “OK”|
 |SOC | Decimal, 0-100 | Value of SOC|
 
-### Operation GetStatistics
+## Operation GetStatistics
 
-Request from GbbVictronWeb
+### Request from GbbVictronWeb
 
 { Operation: “GetStatistics”, FromDate: 2023-09-01, ToDate: 2023-09-02}
 
@@ -71,7 +71,7 @@ Remarks:
 * (Day, Hour) must be unique in response
 * If there is no data for given day and hour then this row does not appear in table
 
-Response from GbbConnect
+### Response from GbbConnect
 
 { Operation: “GetStatistic”, Status: “OK”, FromDate: 2023-09-01, ToDate: 2023-09-02, Statistics: [{Day: 2023-09-01, Hour: 0, SOC: 45, MaxSOC: 1, MinSOC: 100, AvrSOC: 55, FromGridkWh: 1.23, ToGridkWh: 1.23, LoadskWh: 1.23, PVProdkWh: 1.23, SOCMin: 1.23}, …]}
 
@@ -92,9 +92,9 @@ Response from GbbConnect
 | | ToGridkWh | Decimal, >=0 | kWh transferred to grid|
 | | LoadskWh | Decimal | kWh transferred to house|
 
-### Operation SetSchedulers
+## Operation SetSchedulers
 
-Request from GbbVictronWeb:
+### Request from GbbVictronWeb:
 
 { Operation: “SetSchedulers”, Schedulers: [
 
@@ -124,14 +124,14 @@ Request from GbbVictronWeb:
 | | Operation | String | “Discharge”|
 | | SOC | Decimal, 0-100 | Force discharge up to this SOC  (if CurrSOC<SOC don’t charge, work as normal)|
 |__For Operation=”DisableDischarge”__|
-| | Operation | String | Block Discharge|
+| | Operation | String | ”DisableDischarge” - Block Discharge|
 |__For Operation=”Normal”__|
-| | Operation | String | Work as normal|
+| | Operation | String | "Normal" - Work as normal|
 
 Remarks:
 * Schedulers should be remember in GbbConnect (overriding previous data) and automatically apply to Inverter every request from GbbVinctronWeb and every hour (in case connection with GbbVictronWeb failure).
 
-Response from GbbConnect
+### Response from GbbConnect
 
 { Operation=”SetSchedulers”, Status: “OK” }
 
