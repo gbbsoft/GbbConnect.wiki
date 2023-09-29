@@ -1,4 +1,6 @@
-# Mqtt
+# Protocol between GbbVictronWeb and GbbConnect
+
+###  Mqtt
 
 GbbVictronWeb uses Mqtt protocol to send orders to GbbConnect.
 
@@ -6,7 +8,7 @@ Order are send on <PlantId>/datarequest. In Payload there is Json with data.
 
 Response is return on <PlantId>/dataresponse. In Payload there is Json with data.
 
-# GbbConnect
+### GbbConnect
 
 GbbConnect should:
 * Connect to Mqtt with 
@@ -20,7 +22,7 @@ GbbConnect should:
 * Send responses to <PlantId>/dataresponse
 Send empty payload to <PlantId>/keepalive every 1 minute
 
-# Response with error
+### Response with error
 
 For every request there can be response with error:
 
@@ -32,7 +34,7 @@ For every request there can be response with error:
 |Status | String | “ERROR”|
 |ErrDesc | String | Any description of error for user.|
 
-# Operation GetSOC
+### Operation GetSOC
 
 Request from GbbVictronWeb:
 
@@ -52,7 +54,7 @@ Response from GbbConect
 |Status | String | “OK”|
 |SOC | Decimal, 0-100 | Value of SOC|
 
-# Operation GetStatistics
+### Operation GetStatistics
 
 Request from GbbVictronWeb
 
@@ -90,7 +92,7 @@ Response from GbbConnect
 | | ToGridkWh | Decimal, >=0 | kWh transferred to grid|
 | | LoadskWh | Decimal | kWh transferred to house|
 
-# Operation SetSchedulers
+### Operation SetSchedulers
 
 Request from GbbVictronWeb:
 
