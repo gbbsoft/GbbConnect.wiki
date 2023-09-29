@@ -115,7 +115,6 @@ Remarks:
 | | ToMinute | Int, 0-59 | End minute of hour (can be ignored)|
 | | ChargeLimitW | Long, >=0, optional | Only one can be present: ChargeLimitW or InputLimitW. Set battery charge limit (W). Missing of this key means: return to default value or switch off limit.|
 | | InputLimitW | Long, >=0, optional | Set from-grid limit (W). Missing of this key means: return to default value or switch off limit.|
-| | GridSetpointW | Decimal, optional | Normally <0, target W to feed-in to grid (if >0 then W to get from grid)|
 | | PriceLessZero | Int, optional | 1 – price is less then zero, 0 - else|
 |__For Operation=”Charge”__|
 | | Operation | String | “Charge”|
@@ -123,6 +122,7 @@ Remarks:
 |__For Operation=”Discharge”__|
 | | Operation | String | “Discharge”|
 | | SOC | Decimal, 0-100 | Force discharge up to this SOC  (if CurrSOC<SOC don’t charge, work as normal)|
+| | GridSetpointW | Decimal, optional | Normally <0, target W to feed-in to grid (if >0 then W to get from grid)|
 |__For Operation=”DisableDischarge”__|
 | | Operation | String | ”DisableDischarge” - Block Discharge|
 |__For Operation=”Normal”__|
