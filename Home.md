@@ -98,11 +98,11 @@ Remarks:
 
 { Operation: “SetSchedulers”, Schedulers: [
 
-{Hour: 11, FromMinute: 30, ToMinute: 59, ChargeLimitW: 3000, GridSetpointW: 150, PriceLessZero:1, Operation: "Charge", SOC: 90}, 
+{Hour: 11, FromMinute: 30, ToMinute: 59, PriceLessZero:1, Operation: "Charge", SOC: 90, ChargeLimitW: 3000}, 
 
-{Hour: 12, FromMinute: 0, ToMinute: 59, InputLimitW: 4000, GridSetpointW: -4000, PriceLessZero:0, Operation: "Discharge", SOC: 35}, 
+{Hour: 12, FromMinute:  0, ToMinute: 59, PriceLessZero:0, Operation: "Discharge", SOC: 35, GridSetpointW: -4000}, 
 
-{Hour: 12, FromMinute: 0, ToMinute: 59, GridSetpointW: -4000, PriceLessZero:0, Operation: "DisableDischarge"}, 
+{Hour: 12, FromMinute:  0, ToMinute: 59, PriceLessZero:0, Operation: "DisableDischarge"}, 
 
 ...]}
 
